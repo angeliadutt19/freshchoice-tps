@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fresh Choice Mini Mart - TPS</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        select, input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .output {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Fresh Choice Mini Mart - POS</h2>
+
+    <label>Cashier Name:</label>
+    <select id="cashier">
+        <option>John Adams</option>
+        <option>Sarah Khan</option>
+        <option>Michael Lee</option>
+    </select>
+
+    <label>Select Item:</label>
+    <select id="item" onchange="updatePrice()">
+        <option value="" disabled selected>Select item</option>
+        <option value="Coca-Cola" data-price="300">Coca-Cola</option>
+        <option value="Bread" data-price="250">Bread</option>
+        <option value="Milk" data-price="400">Milk</option>
+        <option value="Chips" data-price="200">Chips</option>
+        <option value="Soap" data-price="350">Soap</option>
+    </select>
+
+    <label>Price (GYD):</label>
+    <input type="number" id="price" readonly>
+
+    <label>Quantity:</label>
+    <select id="quantity">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+    </select>
+
+    <button onclick="processTransaction()">Submit Transaction</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+function updatePrice() {
+    let item = document.getElementById("item");
+    let price = item.options[item.selectedIndex].getAttribute("data-price");
+    document.getElementById("price").value = price;
+}
+
+function processTransaction() {
+    let cashier = document.getElementById("cashier").value;
+    let item = document.getElementById("item").value;
+    let price = document.getElementById("price").value;
+    let quantity = document.getElementById("quantity").value;
+
+    if (!item) {
+        alert("Please select an item.");
+        return;
+    }
+
+    let total = price * quantity;
+    let time = new Date().toLocaleString();
+
+    let transaction = {
+        cashier: cashier,
+        item: item,
+        price: price,
+        quantity: quantity,
+        total: total,
+        timestamp: time
+    };
+
+    console.log("Transaction:", transaction);
+
+    document.getElementById("output").innerHTML =
+        "Transaction Recorded:<br>" +
+        "Item: " + item + "<br>" +
+        "Quantity: " + quantity + "<br>" +
+        "Total: $" + total + "<br>" +
+        "Time: " + time;
+}
+</script>
+
+</body>
+</html>
